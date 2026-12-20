@@ -1,13 +1,14 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+
 import BlogHeader from "@/components/blogs/blog-header";
 import MdxContent from "@/components/blogs/mdx-content";
+import { Icons } from "@/components/common/icons";
+import { buttonVariants } from "@/components/ui/button";
 import { allBlogs, getBlogContent, getReadingTime } from "@/config/blogs";
 import { siteConfig } from "@/config/site";
-import { Metadata } from "next";
-import { notFound } from "next/navigation";
-import Link from "next/link";
 import { cn } from "@/lib/utils";
-import { buttonVariants } from "@/components/ui/button";
-import { Icons } from "@/components/common/icons";
 
 interface BlogPostProps {
   params: Promise<{
@@ -34,7 +35,7 @@ export async function generateMetadata({
   }
 
   return {
-    title: `${blog.title} by ${blog.author} | Blogs`,
+    title: `${blog.title} by ${blog.author}`,
     description: blog.snippet,
     keywords: blog.tags,
     alternates: {
@@ -60,26 +61,58 @@ export default async function BlogPost({ params }: BlogPostProps) {
   try {
     const { slug } = await params;
     const { content, data } = getBlogContent(slug);
-    const readingTime = getReadingTime(content)
+    const readingTime = getReadingTime(content);
 
     return (
-      <div className="max-w-3xl mx-auto py-6 md:py-10 px-0 md:px-6 lg:px-8">
-        <div className="w-full bg-muted py-8 px-4 md:py-10 md:px-12 md:my-8 md:rounded-3xl">
-          <BlogHeader title={data.title} author={data.author} date={data.date} readingTime={readingTime} />
-          <MdxContent source={content} />
-        </div>
-        <div className="flex justify-center py-6 lg:py-10">
+      <article className="animate-fade-in-up mx-auto max-w-3xl">
+        <div className="mb-6">
           <Link
             href="/blogs"
-            className={cn(buttonVariants({ variant: "ghost" }))}
+            className={cn(
+              buttonVariants({ variant: "ghost", size: "sm" }),
+              "-ml-2.5 h-8 gap-1.5 text-xs text-muted-foreground hover:text-foreground"
+            )}
           >
-            <Icons.chevronLeft className="mr-2 h-4 w-4" />
-            All Blogs
+            <Icons.arrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>All Blogs</span>
           </Link>
         </div>
-      </div>
+
+        <div className="rounded-lg border bg-card p-5 sm:p-8 lg:p-10">
+          <BlogHeader
+            title={data.title}
+            author={data.author}
+            date={data.date}
+            readingTime={readingTime}
+          />
+          <MdxContent source={content} />
+        </div>
+
+        <div className="mt-8 flex items-center justify-between border-t pt-6">
+          <Link
+            href="/blogs"
+            className={cn(
+              buttonVariants({ variant: "outline", size: "sm" }),
+              "gap-1.5"
+            )}
+          >
+            <Icons.chevronLeft className="h-4 w-4" aria-hidden="true" />
+            <span>All Blogs</span>
+          </Link>
+          <Link
+            href="/"
+            className={cn(
+              buttonVariants({ variant: "ghost", size: "sm" }),
+              "gap-1.5 text-muted-foreground hover:text-foreground"
+            )}
+          >
+            <span>Resume Home</span>
+            <Icons.arrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        </div>
+      </article>
     );
-  } catch (error) {
+  } catch {
     notFound();
   }
 }

@@ -26,7 +26,7 @@ export default function BlogCallout({ children }: BlogCalloutProps) {
             >
               other blogs
             </Link>{" "}
-            on this site. I regularly write about React, Next.js, Go, and building full-stack applications.
+            on this site. I regularly write about React, Next.js, backend systems, and building full-stack applications.
           </p>
         )}
       </div>

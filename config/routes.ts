@@ -1,28 +1,40 @@
-export const routesConfig: any = {
+export interface NavItem {
+  title: string;
+  href: string;
+  sectionId?: string;
+}
+
+export const routesConfig: { mainNav: NavItem[] } = {
   mainNav: [
     {
-      title: "Projects",
-      href: "/projects",
-    },
-    {
       title: "Experience",
-      href: "/experience",
+      href: "/#experience",
+      sectionId: "experience",
     },
     {
-      title: "Contributions",
-      href: "/contributions",
+      title: "Open Source",
+      href: "/#open-source",
+      sectionId: "open-source",
+    },
+    {
+      title: "Projects",
+      href: "/#projects",
+      sectionId: "projects",
     },
     {
       title: "Skills",
-      href: "/skills",
+      href: "/#skills",
+      sectionId: "skills",
+    },
+    {
+      title: "Education",
+      href: "/#education",
+      sectionId: "education",
     },
     {
       title: "Contact",
-      href: "/contact",
+      href: "/#contact",
+      sectionId: "contact",
     },
-    {
-      title: "Blogs",
-      href: "/blogs"
-    }
   ],
 };

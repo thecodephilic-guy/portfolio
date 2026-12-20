@@ -1,6 +1,7 @@
-import { MainNav } from "@/components/common/main-nav";
-import { MobileNav } from "@/components/common/mobile-nav";
+import { FloatingBlogsButton } from "@/components/common/floating-blogs-button";
 import { SiteFooter } from "@/components/common/site-footer";
+import { SiteHeader } from "@/components/common/site-header";
+import { allBlogs } from "@/config/blogs";
 import { routesConfig } from "@/config/routes";
 
 interface MarketingLayoutProps {
@@ -10,16 +11,16 @@ interface MarketingLayoutProps {
 export default function MarketingLayout({ children }: MarketingLayoutProps) {
   return (
     <div className="flex min-h-screen flex-col">
-      {/* Desktop Header */}
-      <header className="fixed top-6 left-1/2 -translate-x-1/2 z-50 hidden md:flex items-center rounded-full bg-background/60 backdrop-blur-lg border border-border/50 shadow-xl transition-all">
-        <MainNav items={routesConfig.mainNav} />
-      </header>
-
-      {/* Mobile Nav */}
-      <MobileNav items={routesConfig.mainNav} />
-
-      <main className="container flex-1 pt-24 md:pt-32 px-2 pb-28 md:pb-12">{children}</main>
+      <SiteHeader items={routesConfig.mainNav} />
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="mx-auto w-full max-w-4xl flex-1 px-4 py-8 sm:px-6 sm:py-12 lg:px-8"
+      >
+        {children}
+      </main>
       <SiteFooter />
+      <FloatingBlogsButton blogCount={allBlogs.length} />
     </div>
   );
 }

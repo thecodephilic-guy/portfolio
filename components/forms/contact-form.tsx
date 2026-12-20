@@ -16,26 +16,31 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { useToast } from "@/components/ui/use-toast";
 import { useModalStore } from "@/hooks/use-modal-store";
 
 const formSchema = z.object({
   name: z.string().min(3, {
     message: "Name must contain at least 3 characters.",
   }),
-  email: z.string().email("Please enter a valid email."),
+  email: z.string().email("Please enter a valid email address."),
   message: z.string().min(10, {
-    message: "Please write something more descriptive.",
+    message: "Please write at least 10 characters.",
   }),
-  social: z.string().url().optional().or(z.literal("")),
+  social: z
+    .string()
+    .url("Please enter a valid URL (including https://).")
+    .optional()
+    .or(z.literal("")),
 });
 
 export function ContactForm() {
   const storeModal = useModalStore();
-
-  // const [open, setOpen] = useState(false);
+  const { toast } = useToast();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
+    mode: "onBlur",
     defaultValues: {
       name: "",
       email: "",
@@ -44,7 +49,8 @@ export function ContactForm() {
     },
   });
 
-  // 2. Define a submit handler.
+  const { isSubmitting } = form.formState;
+
   async function onSubmit(values: z.infer<typeof formSchema>) {
     try {
       const response = await fetch("/api/contact", {
@@ -55,18 +61,30 @@ export function ContactForm() {
         body: JSON.stringify(values),
       });
 
-      form.reset();
-
-      if (response.status === 200) {
-        storeModal.onOpen({
-          title: "Thankyou!",
+      if (!response.ok) {
+        toast({
+          variant: "destructive",
+          title: "Unable to send message",
           description:
-            "Your message has been received! I appreciate your contact and will get back to you shortly.",
-          icon: Icons.successAnimated,
+            "Something went wrong. Please email sohailansari483@gmail.com directly.",
         });
+        return;
       }
-    } catch (err) {
-      console.log("Err!", err);
+
+      form.reset();
+      storeModal.onOpen({
+        title: "Message received",
+        description:
+          "Thanks for reaching out! I will review your message and respond shortly.",
+        icon: Icons.successAnimated,
+      });
+    } catch {
+      toast({
+        variant: "destructive",
+        title: "Network error",
+        description:
+          "Could not submit the form. Please reach out directly via email.",
+      });
     }
   }
 
@@ -74,37 +92,77 @@ export function ContactForm() {
     <Form {...form}>
       <form
         onSubmit={form.handleSubmit(onSubmit)}
-        className="space-y-8 px-4 min-w-full"
+        className="space-y-4"
+        noValidate
       >
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <FormField
+            control={form.control}
+            name="name"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Name</FormLabel>
+                <FormControl>
+                  <Input
+                    placeholder="Your name"
+                    autoComplete="name"
+                    enterKeyHint="next"
+                    required
+                    {...field}
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+          <FormField
+            control={form.control}
+            name="email"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Email</FormLabel>
+                <FormControl>
+                  <Input
+                    type="email"
+                    placeholder="you@example.com"
+                    autoComplete="email"
+                    autoCorrect="off"
+                    autoCapitalize="none"
+                    spellCheck={false}
+                    enterKeyHint="next"
+                    required
+                    {...field}
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+        </div>
+
         <FormField
           control={form.control}
-          name="name"
+          name="social"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Name</FormLabel>
+              <FormLabel>Profile or Company URL (optional)</FormLabel>
               <FormControl>
-                <Input placeholder="Enter your name" {...field} />
+                <Input
+                  type="url"
+                  placeholder="https://github.com/username"
+                  autoComplete="url"
+                  autoCorrect="off"
+                  autoCapitalize="none"
+                  spellCheck={false}
+                  enterKeyHint="next"
+                  {...field}
+                />
               </FormControl>
-              {/* <FormDescription>
-                                This is your public display name.
-                            </FormDescription> */}
               <FormMessage />
             </FormItem>
           )}
         />
-        <FormField
-          control={form.control}
-          name="email"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>Email</FormLabel>
-              <FormControl>
-                <Input placeholder="Enter your email" {...field} />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
+
         <FormField
           control={form.control}
           name="message"
@@ -112,29 +170,35 @@ export function ContactForm() {
             <FormItem>
               <FormLabel>Message</FormLabel>
               <FormControl>
-                <Textarea placeholder="Enter your message" {...field} />
+                <Textarea
+                  placeholder="Role details, project scope, or engineering question..."
+                  className="min-h-[110px]"
+                  required
+                  {...field}
+                />
               </FormControl>
               <FormMessage />
             </FormItem>
           )}
         />
-        <FormField
-          control={form.control}
-          name="social"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>Social (optional)</FormLabel>
-              <FormControl>
-                <Input placeholder="Link for social account" {...field} />
-              </FormControl>
-              {/* <FormDescription>
-                                This is your public display name.
-                            </FormDescription> */}
-              <FormMessage />
-            </FormItem>
+
+        <Button
+          type="submit"
+          disabled={isSubmitting}
+          className="w-full gap-2 sm:w-auto"
+        >
+          {isSubmitting ? (
+            <>
+              <Icons.spinner className="h-4 w-4 animate-spin" aria-hidden="true" />
+              <span>Sending...</span>
+            </>
+          ) : (
+            <>
+              <Icons.send className="h-4 w-4" aria-hidden="true" />
+              <span>Send Message</span>
+            </>
           )}
-        />
-        <Button type="submit" className="text-foreground font-semibold w-full sm:w-auto">Submit</Button>
+        </Button>
       </form>
     </Form>
   );

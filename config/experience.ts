@@ -1,38 +1,44 @@
-import { ValidSkills } from "./constants";
-
 export interface ExperienceInterface {
   id: string;
   position: string;
   company: string;
+  companyTagline?: string;
   location: string;
-  startDate: Date;
-  endDate: Date | "Present";
-  description: string[];
-  achievements: string[];
-  skills: ValidSkills[];
+  period: string;
+  bullets: string[];
+  technologies: string[];
+  liveUrl?: string;
   companyUrl?: string;
-  logo?: string;
 }
 
 export const experiences: ExperienceInterface[] = [
   {
-    id: "layer5",
-    position: "Open Source Contributor",
-    company: "Layer5",
-    location: "Remote",
-    startDate: new Date("2025-12-01"),
-    endDate: "Present",
-    description: [
-      "Contributing to the Meshery ecosystem by transforming static documentation into interactive learning assets.",
-      "Collaborating with the community to integrate cloud-native designs into the Exoscale Academy curriculum.",
+    id: "mma-shoorveer-fight-club",
+    position: "Full-Stack Developer Intern",
+    company: "MMA Shoorveer Fight Club",
+    companyTagline: "Delhi-based MMA organization hosting championships.",
+    location: "Delhi, India",
+    period: "Apr. 2026 – Sept. 2026",
+    liveUrl: "https://shoorveermmachampionship.com",
+    bullets: [
+      "Built an E2E registration and admin platform for the MMA Championship using Go (Golang), Next.js, and PostgreSQL, successfully handling multi-step application forms of up to 150 professional fighters.",
+      "Developed asynchronous email notifications, confirming fighter registration status automatically upon admin verification and reducing manual follow-ups by 90%.",
+      "Engineered and deployed the backend on a Linux server behind Caddy as reverse proxy, generating secure, expiring Cloudflare R2 URLs via custom logic to protect sensitive medical reports and ID uploads.",
     ],
-    achievements: [
-      "Converted static architecture images into interactive Meshery Designs, embedding them into Exoscale Academy course content to improve hands-on learning.",
-      "Designed and integrated a Kubernetes architecture Meshery Design, transforming conceptual diagrams into executable, interactive assets.",
-      "Actively engaging with the community to drive feature implementation and bug fixes for upcoming releases.",
+    technologies: [
+      "Go (Golang)",
+      "TypeScript",
+      "Node.js",
+      "Next.js",
+      "PostgreSQL",
+      "Cloudflare Pages",
+      "Cloudflare R2",
+      "Resend",
+      "Cloudinary",
+      "DigitalOcean",
+      "Caddy (Reverse Proxy)",
+      "rsync",
+      "Linux",
     ],
-    skills: ["GO","Kubernetes", "Git", "Javascript", "Node.js"],
-    companyUrl: "https://layer5.io",
-    logo: "/experience/layer5-logo.png", // Placeholder
-  }
+  },
 ];

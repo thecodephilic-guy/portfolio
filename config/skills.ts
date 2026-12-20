@@ -1,135 +1,113 @@
-import { Icons } from "@/components/common/icons";
+import type { ComponentType } from "react";
+import { FaJava } from "react-icons/fa6";
+import {
+  SiAmazonwebservices,
+  SiApachemaven,
+  SiCloudflare,
+  SiDocker,
+  SiExpress,
+  SiGit,
+  SiGithub,
+  SiGooglecloud,
+  SiHibernate,
+  SiHtml5,
+  SiJavascript,
+  SiJunit5,
+  SiLangchain,
+  SiMongodb,
+  SiMysql,
+  SiNextdotjs,
+  SiNodedotjs,
+  SiPostgresql,
+  SiPostman,
+  SiReact,
+  SiRedis,
+  SiSpring,
+  SiSpringboot,
+  SiTypescript,
+} from "react-icons/si";
 
-export interface skillsInterface {
+export interface SkillItem {
   name: string;
-  description: string;
-  rating: number;
-  icon: any;
+  icon?: ComponentType<{ className?: string }>;
 }
 
-export const skillsUnsorted: skillsInterface[] = [
-  {name: "Go",
-    description:
-    "Building high-performance, concurrent backend systems using Goroutines and channels.",
-    rating: 4,
-    icon: Icons.golang
-  },
-  {
-    name: "Next.js",
-    description:
-      "Effortlessly build dynamic apps with routing, layouts, loading UI, and API routes.",
-    rating: 5,
-    icon: Icons.nextjs,
-  },
-  {
-    name: "React",
-    description:
-      "Craft interactive user interfaces using components, state, props, and virtual DOM.",
-    rating: 5,
-    icon: Icons.react,
-  },
-  {
-    name: "express.js",
-    description:
-      "Build web applications and APIs quickly using a fast, unopinionated Node.js framework.",
-    rating: 5,
-    icon: Icons.express,
-  },
-  {
-    name: "Node.js",
-    description:
-      "Run JavaScript on the server side, enabling dynamic and responsive applications.",
-    rating: 5,
-    icon: Icons.nodejs,
-  },
-  {
-    name: "MongoDB",
-    description:
-      "Store and retrieve data seamlessly with a flexible and scalable NoSQL database.",
-    rating: 4,
-    icon: Icons.mongodb,
-  },
-  {
-    name: "Typescript",
-    description:
-      "Enhance JavaScript with static types, making code more understandable and reliable.",
-    rating: 5,
-    icon: Icons.typescript,
-  },
-  {
-    name: "Javascript",
-    description:
-      "Create interactive and dynamic web experiences with the versatile scripting language.",
-    rating: 5,
-    icon: Icons.javascript,
-  },
-  {
-    name: "HTML 5",
-    description:
-      "Structure web content beautifully with the latest version of HyperText Markup Language.",
-    rating: 4,
-    icon: Icons.html5,
-  },
-  {
-    name: "CSS 3",
-    description:
-      "Style web pages creatively with the latest iteration of Cascading Style Sheets.",
-    rating: 3,
-    icon: Icons.css3,
-  },
-  {
-    name:"Google Cloud Platform (GCP)",
-    description: "Utilize GCP Web Services to build and deploy scalable, reliable, and secure applications.",
-    rating: 4,
-    icon: Icons.gcp,
-  },
-  {
-    name: "Redux",
-    description:
-      "Manage app state effectively using a predictable and centralized state container.",
-    rating: 4,
-    icon: Icons.redux,
-  },
-  {
-    name: "Socket.io",
-    description:
-      "Enable real-time, bidirectional communication between clients and servers effortlessly.",
-    rating: 3,
-    icon: Icons.socketio,
-  },
-  {
-    name: "Shadcn",
-    description:
-      "Create stunning and responsive UIs with a popular React UI framework.",
-    rating: 4,
-    icon: Icons.shadcn,
-  },
+export interface SkillGroup {
+  id: string;
+  category: string;
+  summary: string;
+  items: SkillItem[];
+}
 
+export const skillGroups: SkillGroup[] = [
   {
-    name: "Tailwind CSS",
-    description:
-      "Design beautiful, modern websites faster with a utility-first CSS framework.",
-    rating: 4,
-    icon: Icons.tailwindcss,
+    id: "languages",
+    category: "Languages",
+    summary:
+      "Core languages for strongly typed backend services and full-stack apps.",
+    items: [
+      { name: "Java", icon: FaJava },
+      { name: "JavaScript", icon: SiJavascript },
+      { name: "TypeScript", icon: SiTypescript },
+    ],
   },
   {
-    name: "AWS",
-    description:
-      "Utilize Amazon Web Services to build and deploy scalable, reliable, and secure applications.",
-    rating: 3,
-    icon: Icons.amazonaws,
+    id: "backend",
+    category: "Backend",
+    summary:
+      "RESTful API architecture, ORM persistence, dependency injection, and AI integrations.",
+    items: [
+      { name: "Spring Boot", icon: SiSpringboot },
+      { name: "Spring AI", icon: SiSpring },
+      { name: "Spring MVC", icon: SiSpring },
+      { name: "Spring Data JPA", icon: SiSpring },
+      { name: "Hibernate", icon: SiHibernate },
+      { name: "Express.js", icon: SiExpress },
+      { name: "REST APIs" },
+      { name: "Node.js", icon: SiNodedotjs },
+    ],
   },
   {
-    name: "PostgreSQL",
-    description:
-      "Manage and organize relational databases efficiently for data-driven applications.",
-    rating: 5,
-    icon: Icons.postgresql,
-  }
+    id: "databases",
+    category: "Databases",
+    summary:
+      "Relational modeling, indexing, full-text search, caching, and vector similarity search.",
+    items: [
+      { name: "PostgreSQL", icon: SiPostgresql },
+      { name: "MySQL", icon: SiMysql },
+      { name: "MongoDB", icon: SiMongodb },
+      { name: "Redis", icon: SiRedis },
+      { name: "pgvector" },
+    ],
+  },
+  {
+    id: "tools-deployment",
+    category: "Tools & Deployment",
+    summary:
+      "Containerization, unit/mock testing, reverse proxying, and build pipelines.",
+    items: [
+      { name: "Git", icon: SiGit },
+      { name: "GitHub", icon: SiGithub },
+      { name: "Maven", icon: SiApachemaven },
+      { name: "Docker", icon: SiDocker },
+      { name: "JUnit5 / Mockito", icon: SiJunit5 },
+      { name: "Postman", icon: SiPostman },
+      { name: "Cloudflare", icon: SiCloudflare },
+    ],
+  },
+  {
+    id: "additional",
+    category: "Additional Technologies",
+    summary:
+      "Systems programming, modern React/Next.js frontends, async job queues, and cloud infrastructure.",
+    items: [
+      { name: "Next.js", icon: SiNextdotjs },
+      { name: "React.js", icon: SiReact },
+      { name: "HTML", icon: SiHtml5 },
+      { name: "LangChain", icon: SiLangchain },
+      { name: "BullMQ" },
+      { name: "GCP", icon: SiGooglecloud },
+      { name: "AWS", icon: SiAmazonwebservices },
+    ],
+  },
 ];
-
-export const skills = skillsUnsorted
-  .slice()
-  .sort((a, b) => b.rating - a.rating);
-
-export const featuredSkills = skills.slice(0, 6);

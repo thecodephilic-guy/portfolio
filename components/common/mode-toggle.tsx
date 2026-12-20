@@ -2,43 +2,58 @@
 
 import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
+
 import { Icons } from "@/components/common/icons";
+import { Button } from "@/components/ui/button";
 
 export function ModeToggle() {
-  const { setTheme, theme, resolvedTheme } = useTheme();
+  const { setTheme, resolvedTheme, systemTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
 
-  // Avoid hydration mismatch by waiting until mounted
   useEffect(() => {
     setMounted(true);
   }, []);
 
   const toggleTheme = () => {
-    const currentTheme = theme === "system" ? resolvedTheme : theme;
-    setTheme(currentTheme === "dark" ? "light" : "dark");
+    const nextTheme = resolvedTheme === "dark" ? "light" : "dark";
+    if (systemTheme && nextTheme === systemTheme) {
+      setTheme("system");
+    } else {
+      setTheme(nextTheme);
+    }
   };
 
   if (!mounted) {
     return (
-      <button className="liquid-panel w-9 h-9 rounded-full glass-hover flex items-center justify-center glass-btn text-lg text-[var(--theme-text)] shadow-xl opacity-0">
-        <span className="sr-only">Toggle theme</span>
-      </button>
+      <Button
+        type="button"
+        variant="ghost"
+        size="icon"
+        className="h-9 w-9 shrink-0"
+        aria-label="Toggle color theme"
+        disabled
+      >
+        <Icons.sun className="h-4 w-4 opacity-0" aria-hidden="true" />
+      </Button>
     );
   }
 
-  const currentTheme = theme === "system" ? resolvedTheme : theme;
+  const isDark = resolvedTheme === "dark";
 
   return (
-    <button 
+    <Button
+      type="button"
+      variant="ghost"
+      size="icon"
       onClick={toggleTheme}
-      className="liquid-panel w-9 h-9 rounded-full glass-hover flex items-center justify-center glass-btn text-lg text-[var(--theme-text)] shadow-md"
-      aria-label="Toggle theme"
+      className="h-9 w-9 shrink-0"
+      aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
     >
-      {currentTheme === "dark" ? (
-        <Icons.sun className="text-yellow-400 scale-100" />
+      {isDark ? (
+        <Icons.sun className="h-4 w-4" aria-hidden="true" />
       ) : (
-        <Icons.moon className="scale-100" />
+        <Icons.moon className="h-4 w-4" aria-hidden="true" />
       )}
-    </button>
+    </Button>
   );
 }

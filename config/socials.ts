@@ -1,35 +1,38 @@
-import { Icons } from "@/components/common/icons";
+import type { ComponentType } from "react";
 
-interface SocialInterface {
+import { Icons } from "@/components/common/icons";
+import { siteConfig } from "@/config/site";
+
+export interface SocialInterface {
   name: string;
   username: string;
-  icon: any;
+  icon: ComponentType<{ className?: string }>;
   link: string;
 }
 
 export const SocialLinks: SocialInterface[] = [
   {
-    name: "Github",
-    username: "@thecodephilic_guy",
+    name: "GitHub",
+    username: "@thecodephilic-guy",
     icon: Icons.gitHub,
-    link: "https://github.com/thecodephilic-guy",
+    link: siteConfig.links.github,
   },
   {
     name: "LinkedIn",
     username: "Sohail Ansari",
     icon: Icons.linkedin,
-    link: "https://www.linkedin.com/in/sohail-ansari-19435b269/",
+    link: siteConfig.links.linkedin,
   },
   {
-    name: "Twitter",
+    name: "X",
     username: "@codephilic_guy",
     icon: Icons.twitter,
-    link: "https://twitter.com/codephilic_guy",
+    link: siteConfig.links.twitter,
   },
   {
-    name: "Gmail",
-    username: "sohailansari483",
+    name: "Email",
+    username: siteConfig.email,
     icon: Icons.gmail,
-    link: "mailto:sohailansari483@gmail.com",
+    link: `mailto:${siteConfig.email}`,
   },
 ];

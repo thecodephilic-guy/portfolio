@@ -4,106 +4,73 @@
 
 @layer base {
   :root {
-    /* Liquid Glass Theme Variables */
-    --theme-bg: #e5e5ea;
-    --theme-text: #000000;
-    --theme-text-muted: rgba(0, 0, 0, 0.5);
+    color-scheme: light dark;
 
-    /* Light Mode Glass */
-    --glass-bg: rgba(255, 255, 255, 0.65);
-    --glass-border: rgba(0, 0, 0, 0.1);
-    --glass-shadow: rgba(0, 0, 0, 0.05);
-    --glass-inset: rgba(255, 255, 255, 0.8);
-    --glass-hover: rgba(0, 0, 0, 0.05);
-    --separator: rgba(0, 0, 0, 0.08);
-    --widget-fill: rgba(255, 255, 255, 0.9);
+    --background: 0 0% 100%;
+    --foreground: 240 10% 3.9%;
 
-    /* Shadcn Fallback Variables */
-    --background: 225 15% 91%;
-    --foreground: 0 0% 0%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 3.9%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 3.9%;
 
-    --popover: 225 15% 91%;
-    --popover-foreground: 0 0% 0%;
+    --primary: 240 5.9% 10%;
+    --primary-foreground: 0 0% 98%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
+    --secondary: 240 4.8% 95.9%;
+    --secondary-foreground: 240 5.9% 10%;
 
-    --card: 225 15% 91%;
-    --card-foreground: 0 0% 0%;
+    --muted: 240 4.8% 95.9%;
+    --muted-foreground: 240 3.8% 46.1%;
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    --accent: 240 4.8% 95.9%;
+    --accent-foreground: 240 5.9% 10%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --border: 240 5.9% 90%;
+    --input: 240 5.9% 90%;
+    --ring: 240 5.9% 10%;
 
-    --destructive: 0 100% 50%;
-    --destructive-foreground: 210 40% 98%;
+    --radius: 0.5rem;
+  }
 
-    --ring: 215 20.2% 65.1%;
-
-    --radius: 1.5rem;
-
-    --d: 700ms;
-    --e: cubic-bezier(0.19, 1, 0.22, 1);
-    --bg-pattern: url("data:image/svg+xml,%3Csvg width='40' height='40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23000000' stroke-opacity='0.03' stroke-width='1'%3E%3Cpath d='M0 10l10-10 20 20 10-10M0 30l10-10 20 20 10-10'/%3E%3C/g%3E%3C/svg%3E");
+  .light {
+    color-scheme: light;
   }
 
   .dark {
-    /* Liquid Glass Theme Variables */
-    --theme-bg: #000000;
-    --theme-text: #ffffff;
-    --theme-text-muted: rgba(255, 255, 255, 0.6);
+    color-scheme: dark;
 
-    /* Dark Mode Glass */
-    --glass-bg: rgba(30, 30, 35, 0.75);
-    --glass-border: rgba(255, 255, 255, 0.15);
-    --glass-shadow: rgba(0, 0, 0, 0.5);
-    --glass-inset: rgba(255, 255, 255, 0.08);
-    --glass-hover: rgba(255, 255, 255, 0.1);
-    --separator: rgba(255, 255, 255, 0.1);
-    --widget-fill: rgba(255, 255, 255, 0.85);
+    --background: 240 10% 3.9%;
+    --foreground: 0 0% 98%;
 
-    /* Shadcn Fallback Variables */
-    --background: 0 0% 0%;
-    --foreground: 0 0% 100%;
+    --card: 240 10% 5.5%;
+    --card-foreground: 0 0% 98%;
 
-    --muted: 223 47% 11%;
-    --muted-foreground: 215.4 16.3% 56.9%;
+    --popover: 240 10% 5.5%;
+    --popover-foreground: 0 0% 98%;
 
-    --accent: 216 34% 17%;
-    --accent-foreground: 210 40% 98%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 240 5.9% 10%;
 
-    --popover: 0 0% 0%;
-    --popover-foreground: 215 20.2% 65.1%;
+    --secondary: 240 3.7% 15.9%;
+    --secondary-foreground: 0 0% 98%;
 
-    --border: 216 34% 17%;
-    --input: 216 34% 17%;
+    --muted: 240 3.7% 15.9%;
+    --muted-foreground: 240 5% 64.9%;
 
-    --card: 0 0% 0%;
-    --card-foreground: 0 0% 100%;
+    --accent: 240 3.7% 15.9%;
+    --accent-foreground: 0 0% 98%;
 
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 1.2%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
 
-    --secondary: 222.2 47.4% 11.2%;
-    --secondary-foreground: 210 40% 98%;
-
-    --destructive: 0 63% 31%;
-    --destructive-foreground: 210 40% 98%;
-
-    --ring: 216 34% 17%;
-
-    --radius: 1.5rem;
-    --d: 700ms;
-    --e: cubic-bezier(0.19, 1, 0.22, 1);
-    --bg-pattern: url("data:image/svg+xml,%3Csvg width='40' height='40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.1' stroke-width='1'%3E%3Cpath d='M0 10l10-10 20 20 10-10M0 30l10-10 20 20 10-10'/%3E%3C/g%3E%3C/svg%3E");
+    --border: 240 3.7% 15.9%;
+    --input: 240 3.7% 15.9%;
+    --ring: 240 4.9% 83.9%;
   }
 
   * {
@@ -111,9 +78,40 @@
     @apply border-border;
   }
 
-  html,
+  html {
+    scroll-padding-top: 5rem;
+    overflow-x: clip;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
   body {
-    overflow-x: hidden;
+    font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    @apply min-h-screen bg-background text-foreground antialiased;
+    overflow-x: clip;
+  }
+
+  code,
+  kbd,
+  pre,
+  samp,
+  .font-mono {
+    font-variant-numeric: tabular-nums;
+  }
+
+  :where(a:any-link, button, input, textarea, select, summary, [tabindex]:not([tabindex="-1"])):focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+
+  :where(main, section)[tabindex="-1"]:focus,
+  :where(main, section)[tabindex="-1"]:focus-visible {
+    outline: none;
   }
 
   .theme-logo-white {
@@ -131,107 +129,122 @@
   .dark .theme-logo-black {
     display: none;
   }
+}
 
-  body {
-    font-family: var(--font-sans), 'Inter', -apple-system, sans-serif;
-    font-feature-settings: "rlig" 1, "calt" 1;
-    background-color: var(--theme-bg);
-    color: var(--theme-text);
-    min-height: 100vh;
-    transition: background-color 0.4s ease, color 0.4s ease;
+/* Scrollspy active indicator via accessible aria-current="true" */
+.scrollspy-nav a[aria-current="true"] {
+  color: hsl(var(--foreground));
+  font-weight: 500;
+  background-color: hsl(var(--secondary));
+}
+
+/* Accessible visually-hidden utility (reveals on keyboard focus for skip link) */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Scroll-triggered & initial fade-in reveals (GPU compositor only) */
+@keyframes fade-in-opacity {
+  from {
+    opacity: 0;
   }
-
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    background-image: var(--bg-pattern);
-    pointer-events: none;
+  to {
+    opacity: 1;
   }
 }
 
-@layer components {
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
 
-  /* LIQUID GLASS COMPONENT BASE */
-  .liquid-panel {
-    background-color: var(--glass-bg);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    -webkit-backface-visibility: hidden;
-    backface-visibility: hidden;
-    border: 1px solid var(--glass-border);
-    border-radius: var(--radius);
-    box-shadow:
-      0 20px 40px -10px var(--glass-shadow),
-      inset 0 1px 1px 0 var(--glass-inset);
-    transition: background-color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+.animate-fade-in-up {
+  animation: fade-in-opacity 550ms ease-out both;
+  animation-delay: var(--reveal-delay, 0ms);
+}
+
+[data-reveal="pending"] {
+  opacity: 0;
+}
+
+[data-reveal="visible"] {
+  opacity: 1;
+  transition: opacity 600ms ease-out;
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+[data-reveal="enter"] {
+  animation: fade-in-opacity 550ms ease-out both;
+  animation-delay: var(--reveal-delay, 0ms);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-fade-in-up {
+    animation-name: fade-in-up;
+    animation-duration: 650ms;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  /* Interactive states */
-  .glass-btn:active {
-    transform: scale(0.95);
-    opacity: 0.8;
-    transition: transform 0.1s ease, opacity 0.1s ease;
+  [data-reveal="pending"][data-reveal-dir="up"] {
+    transform: translate3d(0, 28px, 0);
   }
 
-  .glass-btn {
-    transition: all 0.2s ease;
-    cursor: pointer;
+  [data-reveal="pending"][data-reveal-dir="down"] {
+    transform: translate3d(0, -28px, 0);
   }
 
-  .glass-hover:hover {
-    background-color: var(--glass-hover);
+  [data-reveal="pending"][data-reveal-dir="left"] {
+    transform: translate3d(28px, 0, 0);
   }
 
-  /* Apply Glass Vibe to all buttons and cards globally */
-  /* Target generic UI elements that usually have solid backgrounds */
-  button:not(.nav-item):not(.glass-btn):not([class*="bg-transparent"]):not([variant="ghost"]),
-  [role="button"]:not(.glass-btn):not([class*="bg-transparent"]),
-  .card,
-  [class*="bg-card"],
-  [class*="bg-background"]:not(body),
-  [class*="bg-muted"],
-  .rounded-xl,
-  .rounded-2xl,
-  .rounded-3xl,
-  header:not([class*="bg-transparent"]) {
-    @apply liquid-panel !important;
+  [data-reveal="pending"][data-reveal-dir="right"] {
+    transform: translate3d(-28px, 0, 0);
   }
 
-  footer:not([class*="bg-transparent"]) {
-    @apply liquid-panel !important;
-    border-radius: 3rem 3rem 0 0 !important;
+  [data-reveal="visible"] {
+    transform: translate3d(0, 0, 0);
+    transition:
+      opacity 650ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--reveal-delay, 0ms);
   }
 
-  /* Apply hover effect globally to interactive items */
-  button:not(:disabled),
-  [role="button"]:not([aria-disabled="true"]) {
-    @apply glass-hover;
+  [data-reveal="enter"] {
+    animation-name: fade-in-up;
+    animation-duration: 650ms;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+/* Print stylesheet so printing the page produces a clean resume */
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
   }
 
-  button:focus,
-  input:focus {
-    outline: none;
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
   }
 
-  /* Utilities */
-  .border-separator {
-    border-color: var(--separator);
-    transition: border-color 0.4s ease;
-  }
-
-  .text-muted {
-    color: var(--theme-text-muted);
-    transition: color 0.4s ease;
-  }
-
-  .bg-separator {
-    background-color: var(--separator);
-    transition: background-color 0.4s ease;
-  }
-
-  ::-webkit-scrollbar {
-    display: none;
+  main {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
   }
 }

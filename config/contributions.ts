@@ -1,47 +1,61 @@
-export interface contributionsInterface {
-  repo: string;
-  contibutionDescription: string;
-  repoOwner: string;
-  link: string;
+export interface OpenSourceRole {
+  id: string;
+  role: string;
+  project: string;
+  tagline: string;
+  location: string;
+  summary: string;
+  technologies: string[];
+  issueLabel?: string;
+  link?: string;
 }
 
-export const contributionsUnsorted: contributionsInterface[] = [
+export interface ContributionItem {
+  repo: string;
+  repoOwner: string;
+  contributionDescription: string;
+  link: string;
+  issueLabel?: string;
+}
+
+export const openSourceRoles: OpenSourceRole[] = [
   {
-    repo: "NxtLAP_web",
-    contibutionDescription:
-      "Motorsport-focused platform for tracking races. Implemented advanced SEO, schema markup, and dynamic blog sections using Next.js.",
-    repoOwner: "One Corp",
-    link: "https://github.com/one-corp/NxtLAP_web",
-  },
-  {
-    repo: "ai-career-counselor",
-    contibutionDescription:
-      "Full-stack AI counseling platform using Next.js and Google Gemini. Handles 100+ chat interactions with context-aware responses.",
-    repoOwner: "thecodephilic-guy",
-    link: "https://github.com/thecodephilic-guy/ai-career-counselor",
-  },
-  {
-    repo: "exoscale-academy",
-    contibutionDescription:
-      "Converted static architecture images into interactive Meshery Designs and embedded them into Exoscale Academy course content.",
-    repoOwner: "Layer5",
-    link: "https://github.com/layer5io/exoscale-academy/issues/173",
-  },
-  {
-    repo: "exoscale-academy",
-    contibutionDescription:
-      "Designed and integrated a Kubernetes architecture Meshery Design, transforming conceptual diagrams into executable, interactive learning assets.",
-    repoOwner: "Layer5",
-    link: "https://github.com/layer5io/exoscale-academy/issues/175",
-  },
-  {
-    repo: "landing",
-    contibutionDescription:
-      "Fixed Community Fly-out Menu which hid itself unless you move your cursor through the desired path.",
-    repoOwner: "Open Healthcare Network",
-    link: "https://github.com/ohcnetwork/landing/issues/10",
+    id: "prav",
+    role: "Open Source Contributor",
+    project: "Prav",
+    tagline: "Prav — an XMPP based private messenger.",
+    location: "Tamil Nadu, India",
+    summary:
+      "Extending Quicksy's backend with custom username functionality using Java and Spark Framework, integrating with ejabberd, which is an XMPP server.",
+    technologies: ["Java", "Spark Framework", "ejabberd", "XMPP"],
+    issueLabel: "issue #28",
+    link: "https://codeberg.org/prav/pravserver/pulls/28",
   },
 ];
 
-export const featuredContributions: contributionsInterface[] =
-  contributionsUnsorted.slice(2);
+export const communityContributions: ContributionItem[] = [
+  {
+    repo: "exoscale-academy",
+    repoOwner: "Layer5",
+    contributionDescription:
+      "Converted static architecture images into interactive Meshery Designs and embedded them into Exoscale Academy course content.",
+    link: "https://github.com/layer5io/exoscale-academy/issues/173",
+    issueLabel: "issue #173",
+  },
+  {
+    repo: "exoscale-academy",
+    repoOwner: "Layer5",
+    contributionDescription:
+      "Designed and integrated a Kubernetes architecture Meshery Design, transforming conceptual diagrams into executable, interactive learning assets.",
+    link: "https://github.com/layer5io/exoscale-academy/issues/175",
+    issueLabel: "issue #175",
+  },
+  {
+    repo: "landing",
+    repoOwner: "Open Healthcare Network",
+    contributionDescription:
+      "Fixed Community Fly-out Menu which hid itself unless you move your cursor through the desired path.",
+    link: "https://github.com/ohcnetwork/landing/issues/10",
+    issueLabel: "issue #10",
+  },
+];

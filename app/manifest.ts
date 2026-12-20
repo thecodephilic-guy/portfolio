@@ -1,15 +1,15 @@
 import type { MetadataRoute } from "next";
+import { siteConfig } from "@/config/site";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Mohd Sohail Ansari - Software Engineer (Next.js, Go, TypeScript)",
-    short_name: "Sohail",
-    description:
-      "Mohd Sohail Ansari - Software Engineer and Open Source Contributor. Specializing in full-stack development with Next.js, TypeScript, and Go. Building scalable AI platforms and real-time applications.",
+    name: siteConfig.name,
+    short_name: "Sohail Ansari",
+    description: siteConfig.description,
     start_url: "/",
     display: "standalone",
     background_color: "#ffffff",
-    theme_color: "#000000",
+    theme_color: "#09090b",
     icons: [
       {
         src: "/favicon.ico",
@@ -25,9 +25,8 @@ export default function manifest(): MetadataRoute.Manifest {
     ],
     categories: [
       "portfolio",
-      "ai",
+      "backend engineering",
       "software engineering",
-      "machine learning",
       "developer",
       "web development",
     ],

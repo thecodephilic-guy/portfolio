@@ -1,151 +1,75 @@
 import {
   AlertTriangle,
+  ArrowLeft,
   ArrowRight,
+  ArrowUpRight,
   BookMarked,
+  BookOpen,
   Building,
-  Calendar1Icon,
+  Calendar,
   Check,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
-  CreditCard,
-  File,
+  Copy,
   FileText,
+  Globe,
+  GraduationCap,
   HelpCircle,
-  Image,
-  Laptop,
   Loader2,
   LucideProps,
+  Mail,
+  MapPin,
   Menu,
   Moon,
-  MoreVertical,
-  Music,
-  Palette,
-  Phone,
-  Pizza,
-  Plus,
-  Scroll,
-  Settings,
-  Sparkles,
+  PenLine,
+  Send,
   SunMedium,
-  Trash,
-  User,
+  Terminal,
   X,
-  Zap,
 } from "lucide-react";
-import { TbCheckupList, TbHome } from "react-icons/tb";
-import { GiSkills } from "react-icons/gi";
-import { DiGoogleCloudPlatform } from "react-icons/di";
 import { AiFillStar } from "react-icons/ai";
-import { BiLaugh, BiLogoPostgresql, BiSolidUser } from "react-icons/bi";
-import { BsInfoCircle, BsQuestionCircle } from "react-icons/bs";
 import { CgSandClock } from "react-icons/cg";
-import { FaBloggerB, FaGolang, FaPenFancy, FaBlog } from "react-icons/fa6";
-import { FaCheckCircle } from "react-icons/fa"
-import {
-  HiBriefcase,
-  HiLightBulb,
-  HiOutlineExternalLink,
-  HiOutlineLink,
-} from "react-icons/hi";
+import { FaCheckCircle } from "react-icons/fa";
+import { HiLightBulb } from "react-icons/hi";
 import { IoIosGitBranch } from "react-icons/io";
-import {
-  SiAmazonwebservices,
-  SiAngular,
-  SiBootstrap,
-  SiCss3,
-  SiExpress,
-  SiGmail,
-  SiGraphql,
-  SiHtml5,
-  SiJavascript,
-  SiLinkedin,
-  SiMongodb,
-  SiMui,
-  SiMysql,
-  SiNestjs,
-  SiNetlify,
-  SiNextdotjs,
-  SiNodedotjs,
-  SiReact,
-  SiRedux,
-  SiShadcnui,
-  SiSocketdotio,
-  SiTailwindcss,
-  SiTypescript,
-  SiX,
-} from "react-icons/si";
+import { SiGmail, SiLinkedin, SiX } from "react-icons/si";
 
 export const Icons = {
-  contact: Phone,
+  contact: Mail,
+  mail: Mail,
+  copy: Copy,
+  check: Check,
+  send: Send,
+  globe: Globe,
+  mapPin: MapPin,
+  graduation: GraduationCap,
+  bookOpen: BookOpen,
+  terminal: Terminal,
   gitRepoIcon: BookMarked,
   gitOrgBuilding: Building,
   gitBranch: IoIosGitBranch,
   close: X,
   spinner: Loader2,
+  arrowLeft: ArrowLeft,
+  arrowRight: ArrowRight,
+  arrowUpRight: ArrowUpRight,
   chevronLeft: ChevronLeft,
   chevronRight: ChevronRight,
-  trash: Trash,
+  chevronDown: ChevronDown,
   post: FileText,
-  page: File,
-  media: Image,
-  settings: Settings,
-  billing: CreditCard,
-  ellipsis: MoreVertical,
-  add: Plus,
-  warning: AlertTriangle,
-  user: User,
-  arrowRight: ArrowRight,
-  help: HelpCircle,
-  pizza: Pizza,
+  menu: Menu,
   sun: SunMedium,
   moon: Moon,
-  laptop: Laptop,
-  menu: Menu,
-  chevronDown: ChevronDown,
-  laughEmoji: BiLaugh,
-  check: Check,
-  projects: TbCheckupList,
-  home: TbHome,
-  skills: GiSkills,
-  blog: FaBlog,
-  infoMark: BsInfoCircle,
-  questionMark: BsQuestionCircle,
-  link: HiOutlineLink,
-  externalLink: HiOutlineExternalLink,
+  help: HelpCircle,
+  warning: AlertTriangle,
   star: AiFillStar,
-  amazonaws: SiAmazonwebservices,
-  angular: SiAngular,
-  bootstrap: SiBootstrap,
-  css3: SiCss3,
-  gcp: DiGoogleCloudPlatform,
-  express: SiExpress,
-  graphql: SiGraphql,
-  html5: SiHtml5,
-  javascript: SiJavascript,
-  golang: FaGolang,
-  shadcn: SiShadcnui,
-  postgresql: BiLogoPostgresql,
-  mongodb: SiMongodb,
-  mui: SiMui,
-  mysql: SiMysql,
-  nestjs: SiNestjs,
-  netlify: SiNetlify,
-  nextjs: SiNextdotjs,
-  nodejs: SiNodedotjs,
-  react: SiReact,
-  redux: SiRedux,
-  socketio: SiSocketdotio,
-  tailwindcss: SiTailwindcss,
-  typescript: SiTypescript,
+  externalLink: ArrowUpRight,
   gmail: SiGmail,
   twitter: SiX,
   linkedin: SiLinkedin,
-  userFill: BiSolidUser,
-  work: HiBriefcase,
-  blogger: FaBloggerB,
-  pen: FaPenFancy,
-  calender: Calendar1Icon,
+  pen: PenLine,
+  calender: Calendar,
   sandclock: CgSandClock,
   success: FaCheckCircle,
   info: HiLightBulb,
@@ -169,31 +93,30 @@ export const Icons = {
   successAnimated: ({ ...props }: LucideProps) => (
     <div className="svg-container">
       <svg
-        className="ft-green-tick"
+        className="w-14 h-14 text-emerald-500"
         xmlns="http://www.w3.org/2000/svg"
-        height="5rem"
-        width="5rem"
         viewBox="0 0 48 48"
         aria-hidden="true"
         {...props}
       >
-        <circle className="circle" cx="24" cy="24" r="22" />
-        <path
-          className="tick"
+        <circle
+          cx="24"
+          cy="24"
+          r="21"
           fill="none"
           stroke="currentColor"
-          strokeWidth="4"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-miterlimit="10"
-          d="M14 27l5.917 4.917L34 17"
+          strokeWidth="2.5"
+          opacity="0.25"
+        />
+        <path
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="3.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          d="M14 25l6.5 6.5L34 17"
         />
       </svg>
     </div>
   ),
-  retro: Palette,
-  cyberpunk: Zap,
-  paper: Scroll,
-  aurora: Sparkles,
-  synthwave: Music,
 };
