@@ -24,6 +24,12 @@ export const SocialLinks: SocialInterface[] = [
     link: siteConfig.links.linkedin,
   },
   {
+    name: "LeetCode",
+    username: siteConfig.leetcodeUsername,
+    icon: Icons.leetcode,
+    link: siteConfig.links.leetcode,
+  },
+  {
     name: "X",
     username: "@codephilic_guy",
     icon: Icons.twitter,

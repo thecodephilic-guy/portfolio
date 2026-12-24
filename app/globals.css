@@ -230,6 +230,20 @@
   }
 }
 
+/* Responsive LeetCode month grid: 10px scrollable cells on small viewports, edge-to-edge on lg+ */
+.leetcode-month-grid {
+  display: grid;
+  gap: 2px;
+  grid-template-columns: repeat(var(--month-cols, 5), 10px);
+}
+
+@media (min-width: 1024px) {
+  .leetcode-month-grid {
+    width: 100%;
+    grid-template-columns: repeat(var(--month-cols, 5), minmax(0, 1fr));
+  }
+}
+
 /* Print stylesheet so printing the page produces a clean resume */
 @media print {
   header,

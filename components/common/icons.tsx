@@ -33,7 +33,7 @@ import { CgSandClock } from "react-icons/cg";
 import { FaCheckCircle } from "react-icons/fa";
 import { HiLightBulb } from "react-icons/hi";
 import { IoIosGitBranch } from "react-icons/io";
-import { SiGmail, SiLinkedin, SiX } from "react-icons/si";
+import { SiGmail, SiLeetcode, SiLinkedin, SiX } from "react-icons/si";
 
 export const Icons = {
   contact: Mail,
@@ -66,6 +66,7 @@ export const Icons = {
   star: AiFillStar,
   externalLink: ArrowUpRight,
   gmail: SiGmail,
+  leetcode: SiLeetcode,
   twitter: SiX,
   linkedin: SiLinkedin,
   pen: PenLine,

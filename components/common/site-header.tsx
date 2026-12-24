@@ -120,7 +120,7 @@ export function SiteHeader({ items }: SiteHeaderProps) {
         <nav
           aria-label="Primary"
           className={cn(
-            "hidden items-center gap-1 md:flex",
+            "hidden items-center gap-0.5 md:flex lg:gap-1",
             isHome && "scrollspy-nav"
           )}
         >
@@ -128,7 +128,7 @@ export function SiteHeader({ items }: SiteHeaderProps) {
             const isCurrent =
               isHome && Boolean(item.sectionId) && activeSection === item.sectionId;
             const classes = cn(
-              "rounded-md px-2.5 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground",
+              "rounded-md px-2 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground lg:px-2.5",
               isCurrent && "bg-secondary text-foreground"
             );
 

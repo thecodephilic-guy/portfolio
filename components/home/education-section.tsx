@@ -9,7 +9,7 @@ export function EducationSection() {
   return (
     <section id="education" tabIndex={-1}>
       <SectionHeading
-        index="05"
+        index="06"
         title="Education"
         subtitle="Academic background"
       />

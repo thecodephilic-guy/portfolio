@@ -5,11 +5,17 @@ interface SectionHeadingProps {
   index: string;
   title: string;
   subtitle?: string;
+  delay?: number;
 }
 
-export function SectionHeading({ index, title, subtitle }: SectionHeadingProps) {
+export function SectionHeading({
+  index,
+  title,
+  subtitle,
+  delay = 0,
+}: SectionHeadingProps) {
   return (
-    <Reveal className="mb-6 space-y-3">
+    <Reveal delay={delay} className="mb-6 space-y-3">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <div className="flex items-baseline gap-2.5">
           <span className="font-mono text-xs font-medium text-muted-foreground">

@@ -13,7 +13,7 @@ export function ContactSection() {
   return (
     <section id="contact" tabIndex={-1}>
       <SectionHeading
-        index="06"
+        index="07"
         title="Contact"
         subtitle="Direct outreach & inquiries"
       />

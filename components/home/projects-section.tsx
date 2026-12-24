@@ -18,7 +18,7 @@ export function ProjectsSection() {
   return (
     <section id="projects" tabIndex={-1}>
       <SectionHeading
-        index="03"
+        index="04"
         title="Projects"
         subtitle="Backend systems, RAG pipelines & APIs"
       />

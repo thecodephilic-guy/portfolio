@@ -103,6 +103,19 @@ export function ResumeHero() {
             <span>LinkedIn</span>
           </a>
           <a
+            href={siteConfig.links.leetcode}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LeetCode profile"
+            className={cn(
+              buttonVariants({ variant: "ghost", size: "sm" }),
+              "h-8 gap-1.5 px-2.5 text-xs text-muted-foreground hover:text-foreground"
+            )}
+          >
+            <Icons.leetcode className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>LeetCode</span>
+          </a>
+          <a
             href={siteConfig.links.twitter}
             target="_blank"
             rel="noopener noreferrer"

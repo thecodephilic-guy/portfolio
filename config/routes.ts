@@ -7,6 +7,11 @@ export interface NavItem {
 export const routesConfig: { mainNav: NavItem[] } = {
   mainNav: [
     {
+      title: "LeetCode",
+      href: "/#leetcode",
+      sectionId: "leetcode",
+    },
+    {
       title: "Experience",
       href: "/#experience",
       sectionId: "experience",

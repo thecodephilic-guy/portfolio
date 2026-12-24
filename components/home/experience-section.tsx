@@ -17,7 +17,7 @@ export function ExperienceSection() {
   return (
     <section id="experience" tabIndex={-1}>
       <SectionHeading
-        index="01"
+        index="02"
         title="Experience"
         subtitle="Production systems & deployment"
       />

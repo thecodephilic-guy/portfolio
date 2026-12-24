@@ -13,7 +13,7 @@ export function SkillsSection() {
   return (
     <section id="skills" tabIndex={-1}>
       <SectionHeading
-        index="04"
+        index="05"
         title="Technical Skills"
         subtitle="Core stack & infrastructure"
       />

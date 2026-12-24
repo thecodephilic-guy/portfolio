@@ -20,7 +20,7 @@ export function OpenSourceSection() {
   return (
     <section id="open-source" tabIndex={-1}>
       <SectionHeading
-        index="02"
+        index="03"
         title="Open Source"
         subtitle="Backend & ecosystem contributions"
       />

@@ -3,12 +3,15 @@ import type { Metadata } from "next";
 import { ContactSection } from "@/components/home/contact-section";
 import { EducationSection } from "@/components/home/education-section";
 import { ExperienceSection } from "@/components/home/experience-section";
+import { LeetCodeSection } from "@/components/home/leetcode-section";
 import { OpenSourceSection } from "@/components/home/open-source-section";
 import { ProjectsSection } from "@/components/home/projects-section";
 import { ResumeHero } from "@/components/home/resume-hero";
 import { SkillsSection } from "@/components/home/skills-section";
 import { pagesConfig } from "@/config/pages";
 import { siteConfig } from "@/config/site";
+
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: pagesConfig.home.metadata.title,
@@ -54,6 +57,7 @@ export default function IndexPage() {
     sameAs: [
       siteConfig.links.github,
       siteConfig.links.linkedin,
+      siteConfig.links.leetcode,
       siteConfig.links.twitter,
     ],
   };
@@ -82,6 +86,7 @@ export default function IndexPage() {
 
       <div className="space-y-14 sm:space-y-16">
         <ResumeHero />
+        <LeetCodeSection />
         <ExperienceSection />
         <OpenSourceSection />
         <ProjectsSection />

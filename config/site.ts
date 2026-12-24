@@ -14,8 +14,10 @@ export const siteConfig = {
     twitter: "https://x.com/codephilic_guy",
     github: "https://github.com/thecodephilic-guy",
     linkedin: "https://www.linkedin.com/in/sohail-ansari-19435b269/",
+    leetcode: "https://leetcode.com/u/thecodephilic_guy/",
     templateRepo: "https://github.com/thecodephilic-guy/portfolio",
   },
+  leetcodeUsername: "thecodephilic_guy",
   ogImage: "https://sohail.world/opengraph-image",
   iconIco:
     "https://res.cloudinary.com/dd3cuijwl/image/upload/v1770198929/sohail-favicon_t8w2bs.ico",
